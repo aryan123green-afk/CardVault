@@ -1,0 +1,90 @@
+import React, { useState } from 'react';
+import './App.css'; // You can use standard CSS for styling
+
+// Mock Data to simulate your database
+const initialCards = [
+  { id: 1, player: "Lionel Messi", year: 2014, price: 0, type: "collection", image: "https://via.placeholder.com/150" },
+  { id: 2, player: "Cristiano Ronaldo", year: 2018, price: 150, type: "sale", image: "https://via.placeholder.com/150" },
+  { id: 3, player: "Kylian Mbappé", year: 2022, price: 300, type: "sale", image: "https://via.placeholder.com/150" }
+];
+
+function App() {
+  const [cards, setCards] = useState(initialCards);
+  const [view, setView] = useState("collection"); // 'collection' or 'sale'
+  const [newCard, setNewCard] = useState({ player: "", price: "", type: "collection" });
+
+  // Filter cards based on which tab is active
+  const displayedCards = cards.filter(card => card.type === view);
+
+  // Handle adding a new card
+  const handleAddCard = (e) => {
+    e.preventDefault();
+    const cardToAdd = {
+      id: Date.now(),
+      player: newCard.player,
+      year: "2024", // Default for now
+      price: newCard.price || 0,
+      type: newCard.type,
+      image: "https://via.placeholder.com/150" // Placeholder until we add real upload
+    };
+    setCards([...cards, cardToAdd]);
+    setNewCard({ player: "", price: "", type: "collection" });
+  };
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif", maxWidth: "600px", margin: "0 auto" }}>
+      
+      {/* Header */}
+      <h1 style={{ textAlign: "center", color: "#333" }}>⚽ CardVault</h1>
+
+      {/* Navigation Tabs */}
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
+        <button 
+          onClick={() => setView("collection")}
+          style={{ 
+            padding: "10px 20px", 
+            backgroundColor: view === "collection" ? "#007bff" : "#ddd", 
+            color: view === "collection" ? "#fff" : "#000",
+            border: "none", borderRadius: "5px 0 0 5px", cursor: "pointer"
+          }}
+        >
+          My Collection
+        </button>
+        <button 
+          onClick={() => setView("sale")}
+          style={{ 
+            padding: "10px 20px", 
+            backgroundColor: view === "sale" ? "#28a745" : "#ddd", 
+            color: view === "sale" ? "#fff" : "#000",
+            border: "none", borderRadius: "0 5px 5px 0", cursor: "pointer"
+          }}
+        >
+          For Sale ($)
+        </button>
+      </div>
+
+      {/* Card Grid */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+        {displayedCards.map(card => (
+          <div key={card.id} style={{ border: "1px solid #ddd", padding: "10px", borderRadius: "8px", textAlign: "center" }}>
+            <img src={card.image} alt={card.player} style={{ width: "100%", borderRadius: "5px" }} />
+            <h3>{card.player}</h3>
+            {card.type === 'sale' && (
+              <p style={{ color: "#28a745", fontWeight: "bold" }}>Ask: ${card.price}</p>
+            )}
+             {card.type === 'collection' && (
+              <p style={{ color: "#666", fontSize: "0.9em" }}>Personal Vault</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Add New Card Section */}
+      <div style={{ marginTop: "40px", padding: "20px", backgroundColor: "#f9f9f9", borderRadius: "10px" }}>
+        <h3>Add New Card</h3>
+        <form onSubmit={handleAddCard} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <input 
+            type="text" 
+            placeholder="Player Name" 
+            value={newCard.player}
+            onChange={e => setNewCard({...newCard, player: e.
